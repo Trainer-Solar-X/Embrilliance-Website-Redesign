@@ -1,0 +1,185 @@
+/*
+ * "Patch & thread" theme, gender-neutral.
+ * Workshop thread colors in big blocks (teal, tangerine, sunflower, cobalt),
+ * chunky poster headlines, machine-readout mono labels, and UI that looks
+ * embroidered:
+ * thick outlines, offset "sewn-on" shadows and a running stitch inside.
+ *
+ * Token names are kept from the first pass so every page picks this up.
+ */
+:root {
+  --cream: #f7f3ea;       /* page background: natural cotton */
+  --linen: #ffdf7e;       /* alternate block: sunflower */
+  --paper: #fffdf8;       /* cards */
+  --ink: #1d2433;         /* charcoal navy: text, outlines, dark blocks */
+  --ink-soft: #4d5668;    /* secondary text */
+  --seam: #b7cfca;        /* sage thread for borders and stitch lines */
+  --thread: #0f6e6e;      /* deep teal: the main color */
+  --thread-deep: #0a5353;
+  --thread-wash: #dcefeb;
+  --hoop: #e7c58f;        /* wooden hoop */
+  --sunflower: #ffc93c;
+  --grape: #2f5bd3;        /* cobalt */
+  --tangerine: #f06a2e;
+
+  --font-display: 'Bowlby One', 'Arial Black', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-body: 'Bricolage Grotesque', system-ui, sans-serif;
+
+  --primary: var(--thread);
+  --ring: var(--thread);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-linen: var(--linen);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-seam: var(--seam);
+  --color-thread: var(--thread);
+  --color-thread-deep: var(--thread-deep);
+  --color-thread-wash: var(--thread-wash);
+  --color-hoop: var(--hoop);
+  --color-sunflower: var(--sunflower);
+  --color-grape: var(--grape);
+  --color-tangerine: var(--tangerine);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --font-body: var(--font-body);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fabric weave on the light backgrounds, barely there. */
+.bg-cream,
+.bg-linen,
+body {
+  background-image:
+    repeating-linear-gradient(0deg, rgb(29 36 51 / 0.028) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgb(29 36 51 / 0.028) 0 1px, transparent 1px 5px);
+}
+
+/* ---------- Type ---------- */
+
+/* Bowlby One has one weight; never fake a bold. */
+.font-display {
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Emphasis inside a headline: same chunky face, never a fake italic. */
+.font-display em,
+.font-display .italic,
+.font-display.italic {
+  font-style: normal;
+  font-synthesis: none;
+}
+/* Kept for older markup: "script" accents now render in the headline face. */
+.font-script {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Small label above a heading, like a setting on a machine's readout. */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--thread);
+}
+.eyebrow::before {
+  content: "▸ ";
+}
+.eyebrow-light {
+  color: var(--sunflower);
+}
+
+/* ---------- Patches ---------- */
+
+/* Cards: outlined, sewn on with an offset shadow, running stitch inside. */
+.stitch-border {
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  outline: 2px dashed var(--seam);
+  outline-offset: -10px;
+}
+
+/* Buttons: chunky outline, pressable, stitched edge. */
+.btn-patch {
+  border: 3px solid var(--ink) !important;
+  box-shadow: 0 4px 0 var(--ink);
+  outline: 2px dashed rgb(255 255 255 / 0.6);
+  outline-offset: -7px;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 150ms ease,
+    color 150ms ease !important;
+}
+.btn-patch:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ink);
+}
+.btn-patch:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.btn-patch-quiet {
+  outline-color: rgb(29 36 51 / 0.25);
+}
+
+/* Round sticker badge with a satin edge. */
+.badge-patch {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 3px solid var(--ink);
+  outline: 2px dashed rgb(255 255 255 / 0.7);
+  outline-offset: -8px;
+  /* keep text clear of the stitched ring */
+  padding: 1.1rem;
+  font-family: var(--font-display);
+  line-height: 1;
+  text-align: center;
+}
+
+/* Rounded, friendly face for sticker text. */
+.font-round {
+  font-family: 'Fredoka', var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Running stitch line. */
+.stitch-line {
+  height: 0;
+  border-top: 3px dashed var(--seam);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tangerine);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
