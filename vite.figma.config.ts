@@ -55,7 +55,9 @@ export default defineConfig(async (env) =>
         replacement,
       })),
     },
-    base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
+    // Relative asset paths let the site run at its own domain and under
+    // www.solarxdesigns.com/<name>-project/ on the portfolio.
+    base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : './',
     build: {
       sourcemap: env.mode === 'development' ? 'inline' : false,
       minify: env.mode !== 'development',
